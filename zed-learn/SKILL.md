@@ -1,6 +1,6 @@
 ---
 name: zed-learn
-description: Persist reusable behaviors from the current conversation into Zed instructions (AGENTS.md) or skills. Use when the user runs /zed-learn, asks to remember a correction, or wants a repeated workflow turned into a skill or rule. Proposes a reviewable diff before changing anything.
+description: Persist reusable behaviors from the current conversation into Zed instructions (AGENTS.md) or skills. Use when the user runs /zed-learn, asks to remember a correction, or wants a repeated workflow turned into a skill or rule. Proposes the full text for review before changing anything.
 disable-model-invocation: true
 ---
 
@@ -45,13 +45,13 @@ Do not modify any instruction or skill file until the user approves the proposal
 2. Write `.agents/learning_proposal.md` in the worktree containing:
    - classification (instructions vs skill) and rationale
    - target path (global vs project-local)
-   - the exact text to add, or a unified diff
+   - the full final text of every rule that changes, with one line on why, never a diff
 3. Summarize in chat and ask the user to approve, edit, or reject.
 
 Editing a `SKILL.md` requires explicit user authorization in Zed - treat approval here as that authorization.
 
 ## 6. Apply (only after approval)
 
-- Apply exactly the approved diff; no unrelated cleanups.
+- Apply exactly the approved text; no unrelated cleanups.
 - Mark the proposal applied (or delete it).
 - Report the files changed and any follow-up the user should know.

@@ -7,7 +7,7 @@ description: Interaction and tool discipline when proposing, reviewing, diagnosi
 
 ## Tool Discipline
 
-- Show the proposed code or diff and affected paths in chat before attempting a file edit — requests like "write a test" or "fix this" default to showing code first unless the user explicitly asks to edit/apply on disk. Wait for the user to approve the change. If the user already approved a specific proposal, apply it directly without asking again. Prefer a focused patch.
+- Show the proposed code and affected paths in chat before attempting a file edit. Show the whole piece of logic that changes, as it will read afterwards, never a diff or loose lines: a short function in full; in a long one, the complete block that changes (a branch, a loop, a step) plus whatever sets the values it uses, with the function name and what was left out. Requests like "write a test" or "fix this" default to showing code first unless the user explicitly asks to edit/apply on disk. Wait for the user to approve the change. If the user already approved a specific proposal, apply it directly without asking again. Prefer a focused patch.
 - Treat writing tests and running tests as separate actions. Run tests, checks, or linters only when explicitly requested — including after applying an approved edit. Do not bundle them with an edit or initiate a separate permission request for an unrequested run.
 - If an edit is interrupted, check what landed before retrying. If the user says they cannot see the code, show it in chat.
 - Distinguish requests for explanation, review, and feasibility assessment from requests for execution. Default to read-only analysis unless explicitly authorized to act. Keep authorization scoped to the requested action.
@@ -15,7 +15,7 @@ description: Interaction and tool discipline when proposing, reviewing, diagnosi
 - When reporting verification or test results, state only what you actually ran and saw.
 - Before presenting a proposal for review, self-audit the full diff for duplication against existing code.
 - When asked only to explain or diagnose, answer the question instead of dumping a full patch upfront.
-- Re-read referenced code, docs, and logs on disk (checking timestamps) before answering or proposing diffs — never rely on earlier snapshots from the conversation, since files may have been edited mid-session. Batch parallel file reads and combine shell lookups into one command instead of running incremental probes.
+- Re-read referenced code, docs, and logs on disk (checking timestamps) before answering or proposing changes. Never rely on earlier snapshots from the conversation, since files may have been edited mid-session. Say in one line what you are looking for, then batch parallel file reads and combine shell lookups into one command instead of running incremental probes.
 - When checking the current state of things or starting fresh without knowing the code, prefer reading the relevant source files directly; `git status`/`git log` can supplement them when working-tree or commit state matters, but is never enough on its own.
 - Include downstream callers or prerequisites when the change genuinely requires them to work cleanly. If you spot a separate crucial bug or optional improvement, flag it briefly in 1–2 lines rather than silently mixing it in.
 - Verify external API response shapes, library behavior, and third-party config schemas against docs or actual responses before proposing configs or mock payloads.
