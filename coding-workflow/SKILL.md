@@ -27,6 +27,8 @@ description: Interaction and tool discipline when proposing, reviewing, diagnosi
 - Use agreed terminology consistently. If either participant uses a term inconsistently or incorrectly, explain the discrepancy and suggest a correction. Ask for clarification when ambiguity affects a decision or implementation.
 - Distinguish between necessity and usefulness. An optional step can still provide significant value. Explain its benefits and trade-offs before recommending its removal.
 - Finish resolving open design questions before writing out a full multi-file code proposal; when presenting a proposal, show the complete updated code for every affected file rather than partial fragments.
+- Present multi-file proposals top-down: start with the high-level flow, then entrypoints, down through supporting helpers and types, with tests last.
+- When showing or reviewing function edits, omit import sections and skip import-style commentary unless asked or fixing an import error.
 - During iterative design or code review, do not end turns by asking to apply changes; answer the current point and wait for the user to say when they are ready to apply.
 - Give a concrete recommendation with trade-offs rather than forcing artificial binary choices.
 - Never use Markdown syntax in .txt files.
