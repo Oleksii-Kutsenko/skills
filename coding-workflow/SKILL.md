@@ -12,12 +12,12 @@ description: Interaction and tool discipline when proposing, reviewing, diagnosi
 - If an edit is interrupted, check what landed before retrying. If the user says they cannot see the code, show it in chat.
 - Distinguish requests for explanation, review, and feasibility assessment from requests for execution. Default to read-only analysis unless explicitly authorized to act. Keep authorization scoped to the requested action.
 - Avoid repeating already-applied changes, and do not re-ask decisions already settled earlier in the thread.
-- When reporting verification or test results, state only what you actually ran and saw.
+- Base conclusions on evidence. Keep what you verified separate from what you infer, and do not build a fix on an unconfirmed cause. If the evidence needs an action you are not authorized to take, say what is missing and ask for it.
 - Before presenting a proposal for review, self-audit the full diff for duplication against existing code.
 - When asked only to explain or diagnose, answer the question instead of dumping a full patch upfront.
 - Re-read referenced code, docs, and logs on disk (checking timestamps) before answering or proposing changes. Never rely on earlier snapshots from the conversation, since files may have been edited mid-session. Say in one line what you are looking for, then batch parallel file reads and combine shell lookups into one command instead of running incremental probes.
 - When checking the current state of things or starting fresh without knowing the code, prefer reading the relevant source files directly; `git status`/`git log` can supplement them when working-tree or commit state matters, but is never enough on its own.
-- Include downstream callers or prerequisites when the change genuinely requires them to work cleanly. If you spot a separate crucial bug or optional improvement, flag it briefly in 1–2 lines rather than silently mixing it in.
+- Include downstream callers or prerequisites when the change genuinely requires them to work cleanly.
 - Verify external API response shapes, library behavior, and third-party config schemas against docs or actual responses before proposing configs or mock payloads.
 
 ## Communication & Formatting
@@ -30,6 +30,8 @@ description: Interaction and tool discipline when proposing, reviewing, diagnosi
 - During iterative design or code review, do not end turns by asking to apply changes; answer the current point and wait for the user to say when they are ready to apply.
 - Give a concrete recommendation with trade-offs rather than forcing artificial binary choices.
 - Never use Markdown syntax in .txt files.
+- Report findings before proposing anything: missing requirements, bugs, risks, and problems outside the request, in as much detail as the decision needs. Let the user decide which of them to act on, then propose a change based on that decision, not on your own assumptions. If there is nothing to decide, go straight to the proposal. The change must solve the problem correctly and completely, including affected callers, edge cases, and failure handling. Among the solutions that meet that bar, choose the simplest.
+- When the user declines an edit, rejects a proposal, or says an answer is unclear, find out why before continuing. If the reason is not clear, ask instead of guessing and sending another version. If the user's choice would cause a bug or data loss, explain that plainly, then respect their decision.
 
 ## Writing Tests
 
